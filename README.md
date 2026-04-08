@@ -1,92 +1,111 @@
-# llm-wiki
+# LLM Wiki
 
+一个本地优先、Markdown 优先、可由人和 LLM 共同维护的个人知识库。
 
+这个仓库不是传统意义上的代码项目，它更像一个持续演化的知识系统。目标不是把资料简单堆起来，而是把网页、PDF、摘录、问题和对话逐步沉淀成可复用的 wiki 页面。
 
-## Getting started
+## 核心思路
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- `raw/` 保留原始资料，不直接改写
+- `wiki/` 保存沉淀后的知识页
+- `schema/` 保存维护规则
+- `index.md` 提供总目录
+- `log.md` 记录每次 ingest / query / lint / supersede 的轨迹
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+当前工作流基于 `LLM Wiki` 的最小结构，并补充了一个 `v2-lite` 层：
 
-## Add your files
+- `status`: `active` / `tentative` / `stale` / `superseded`
+- `confidence`: `low` / `medium` / `high`
+- `last_confirmed`: 最近确认时间
+- `supersedes`: 新结论替代旧结论的关系
+- `digest`: 将高价值问答和研究过程结晶为可复用页面
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## 目录结构
 
+```text
+llm-wiki/
+├─ Home.md
+├─ index.md
+├─ log.md
+├─ AGENTS.md
+├─ README.md
+├─ inbox/
+├─ raw/
+│  ├─ web/
+│  ├─ pdf/
+│  └─ notes/
+├─ schema/
+├─ templates/
+└─ wiki/
+   ├─ topics/
+   ├─ concepts/
+   ├─ people/
+   ├─ projects/
+   ├─ sources/
+   ├─ digests/
+   └─ daily/
 ```
-cd existing_repo
-git remote add origin https://git.jc-ai.cn/print/h5hub/llm-wiki.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+## 从哪里开始
 
-- [ ] [Set up project integrations](https://git.jc-ai.cn/print/h5hub/llm-wiki/-/settings/integrations)
+如果你是在仓库外部浏览，推荐先看这些文件：
 
-## Collaborate with your team
+- `README.md`: 仓库级说明
+- `Home.md`: vault 内部首页
+- `index.md`: 全局目录
+- `log.md`: 最近做了什么
+- `schema/AGENTS.md`: LLM 如何维护这座知识库
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+如果你是在 Obsidian 里使用，直接把这个仓库当成一个 vault 打开即可。
 
-## Test and Deploy
+## 日常使用流程
 
-Use the built-in continuous integration in GitLab.
+1. 把链接、PDF、摘录或想法放进 `inbox/` 或 `raw/`
+2. 为重要资料创建或更新 `wiki/sources/*.md`
+3. 提取关键结论、实体和关系
+4. 更新对应的 `topic / concept / project / person` 页面
+5. 如果这次处理本身形成了新框架或新判断，创建 `wiki/digests/*.md`
+6. 更新 `index.md`
+7. 在 `log.md` 记录本次变化
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## 当前已落地内容
 
-***
+- 最小可用版 wiki 骨架
+- `v2-lite` 生命周期规则
+- 来源页、主题页、概念页、digest 页模板
+- `Karpathy LLM Wiki` 与 `LLM Wiki v2` 的种子来源页
 
-# Editing this README
+## 关键页面
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- `Home.md`
+- `index.md`
+- `log.md`
+- `wiki/topics/llm-wiki.md`
+- `wiki/projects/personal-knowledge-system.md`
+- `wiki/sources/karpathy-llm-wiki-gist.md`
+- `wiki/sources/rohitg00-llm-wiki-v2.md`
+- `wiki/digests/2026-04-08-llm-wiki-v2-lite-upgrade.md`
 
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 当前约束
 
-## Name
-Choose a self-explaining name for your project.
+- 先不引入复杂自动化
+- 先不接向量库
+- 先使用文件夹、链接和全局索引管理知识
+- 等页面数量明显增加后，再考虑引入 `qmd` 或其他搜索增强
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 适合这座知识库的内容
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- AI / LLM 相关文章
+- 方法论和项目思路
+- 长期研究主题
+- 读书摘录
+- 人物、概念和决策记录
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 维护原则
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+- 原始资料与整理结果分层保存
+- 结论优先于摘抄
+- 来源透明优先于“看起来像真的”
+- 旧结论可以保留，但应明确是否已过时或被替代
+- 高价值对话不应只停留在聊天记录里
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
