@@ -22,6 +22,7 @@ tags:
 ## Projects
 
 - [[wiki/projects/personal-knowledge-system]]: 这座知识库的当前范围、阶段目标和下一步
+- [[wiki/projects/personal-knowledge-system-playbook]]: 这座知识库的 7 天上手清单与固定提示词
 
 ## Topics
 

@@ -45,3 +45,8 @@ tags:
   - 变更原因: 吸收 LLM Wiki v2 的方法论补充
   - 生命周期影响: 新增 `active` 概念页与 digest 页
   - 说明: 将 v2 的 lifecycle、supersession 和 crystallization 落入当前知识库
+- `ingest`
+  - 影响页面: `wiki/projects/personal-knowledge-system-playbook.md`, `wiki/projects/personal-knowledge-system.md`, `Home.md`, `index.md`, `README.md`, `log.md`
+  - 变更原因: 将 7 天上手清单和固定提示词沉淀到知识库
+  - 生命周期影响: 新增 `active` 使用手册页
+  - 说明: 为知识库补充可直接复用的日常使用场景和提示词清单

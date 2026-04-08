@@ -66,3 +66,4 @@ tags:
 
 - [[Home]]
 - [[wiki/topics/llm-wiki]]
+- [[wiki/projects/personal-knowledge-system-playbook]]

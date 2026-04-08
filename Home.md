@@ -37,6 +37,7 @@ tags:
 - [[log]]
 - [[wiki/topics/llm-wiki]]
 - [[wiki/projects/personal-knowledge-system]]
+- [[wiki/projects/personal-knowledge-system-playbook]]
 - [[wiki/sources/karpathy-llm-wiki-gist]]
 - [[wiki/sources/rohitg00-llm-wiki-v2]]
 - [[wiki/digests/2026-04-08-llm-wiki-v2-lite-upgrade]]

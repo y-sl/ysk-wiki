@@ -82,6 +82,7 @@ llm-wiki/
 - `log.md`
 - `wiki/topics/llm-wiki.md`
 - `wiki/projects/personal-knowledge-system.md`
+- `wiki/projects/personal-knowledge-system-playbook.md`
 - `wiki/sources/karpathy-llm-wiki-gist.md`
 - `wiki/sources/rohitg00-llm-wiki-v2.md`
 - `wiki/digests/2026-04-08-llm-wiki-v2-lite-upgrade.md`
@@ -108,4 +109,3 @@ llm-wiki/
 - 来源透明优先于“看起来像真的”
 - 旧结论可以保留，但应明确是否已过时或被替代
 - 高价值对话不应只停留在聊天记录里
-
